@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Users {
+  id Int @unique @default(autoincrement())
+  username String @db.VarChar(50)
+  password String @db.Text
+  token String? @db.Text
+  @@map("users")
+}
+
+model Biodata {
+  id Int @unique @default(autoincrement())
+  nama String @db.VarChar(50)
+  pendidikan String @db.Text
+  image String @db.Text
+  deskripsi String @db.Text
+  @@map("biodata")
+}
+
+model Project {
+  id Int @unique @default(autoincrement())
+  nama String @db.VarChar(50)
+  link String @db.Text
+  deskripsi String @db.Text
+  images String @db.LongText
+  @@map("project")
+}
